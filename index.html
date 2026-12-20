@@ -1,68 +1,206 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Law Student OS | Assignments, Problem Questions &amp; Exam Planner</title>
-  <meta name="description" content="Built for UK LLB students: law assignment tracker, IRAC problem-question planner, case brief template, exam countdown and an interactive what-mark-do-I-need calculator. £7.99 instant download." />
-  <style>
-    :root{--bg:#0b0e14;--card:#141926;--text:#eef1f6;--muted:#a9b2c3;--gold:#c9a45c;--line:#283144;--accent:#7fb0ff;}
-    *{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at top,#1b2334 0%,var(--bg) 60%);color:var(--text);line-height:1.6}
-    .wrap{max-width:920px;margin:0 auto;padding:48px 24px 80px}
-    .badge{display:inline-block;color:var(--gold);border:1px solid #5a4a22;padding:6px 14px;border-radius:999px;font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-    h1{font-size:clamp(36px,7vw,64px);line-height:1.05;margin:20px 0 16px}
-    .lead{font-size:20px;color:var(--muted);max-width:720px;margin:0 0 28px}
-    .cta{display:inline-block;background:var(--gold);color:#141005;padding:16px 28px;border-radius:8px;text-decoration:none;font:700 16px/1 system-ui,sans-serif}
-    .cta:hover{filter:brightness(1.07)}.price{margin-left:14px;color:var(--muted);font:14px system-ui,sans-serif}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:44px 0}
-    .card{background:var(--card);border:1px solid var(--line);padding:24px;border-radius:14px}
-    .card h3{margin:0 0 8px;font:700 18px system-ui,sans-serif}.card p{margin:0;color:var(--muted);font:15px/1.7 system-ui,sans-serif}
-    .kicker{color:var(--accent);font:600 13px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
-    .section{margin-top:52px}.section h2{font-size:34px;margin:0 0 14px}
-    ul{color:var(--muted);font:16px/1.9 system-ui,sans-serif;padding-left:20px}
-    .proof{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font:14px system-ui,sans-serif}
-    .proof b{color:var(--text);display:block;font-size:22px;margin-bottom:4px}
-    .note{background:#181510;border:1px solid #5a4a22;color:#e6dcc0;padding:18px 20px;border-radius:12px;font:14px/1.7 system-ui,sans-serif;margin-top:28px}
-    .footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);color:#828a9c;font:13px system-ui,sans-serif}
-  </style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Law Student OS | Assignments, Problem Questions &amp; Exam Planner</title>
+<meta name="description" content="Built for UK LLB students: law assignment tracker, IRAC problem-question planner, case brief template, interactive grade calculator and OSCOLA cheat sheet. £7.99 instant download."/>
+<style>
+:root{--navy:#14213d;--navy2:#1d2f52;--gold:#c9a45c;--gold2:#a9823c;--ink:#1a2233;--muted:#5b657a;--paper:#ffffff;--line:#dfe5ee;--bg:#f4f6f9;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:linear-gradient(160deg,#f7f4ec 0%,#eef2f8 55%,#e7edf5 100%);-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+/* pill nav like ROX / MealMate */
+.nav{position:sticky;top:14px;z-index:20;margin-top:14px}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border:1px solid rgba(20,33,61,.08);border-radius:999px;padding:10px 14px 10px 18px;box-shadow:0 18px 45px rgba(20,33,61,.12)}
+.brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-weight:700;letter-spacing:.14em;font-size:15px;color:var(--navy)}
+.logo{width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-family:Georgia,serif;font-size:13px;letter-spacing:0}
+.navprice{background:var(--navy);color:#fff;font-weight:700;padding:8px 16px;border-radius:999px;font-size:14px}
+.navsupport{font-weight:600;font-size:14px;color:var(--navy);padding:8px 10px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 0 34px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--navy)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(42px,7vw,72px);line-height:1.02;margin:22px 0 16px;color:var(--navy);font-weight:700}
+.sub{font-size:20px;line-height:1.55;color:var(--muted);max-width:520px;margin:0 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:17px 28px;border-radius:999px;font-weight:700;font-size:16px;box-shadow:0 14px 30px rgba(20,33,61,.25)}
+.cta:hover{background:var(--navy2)}.cta .arr{color:var(--gold)}
+.ghost{display:inline-flex;background:rgba(255,255,255,.85);border:1px solid var(--line);color:var(--navy);padding:16px 24px;border-radius:999px;font-weight:700;font-size:15px}
+.fine{font-size:12.5px;color:var(--muted);max-width:520px;margin-top:16px;line-height:1.6}
+.fine a{text-decoration:underline}
+/* hero visual stage */
+.stage{position:relative;min-height:430px}
+.sheet{background:var(--paper);border-radius:20px;box-shadow:0 30px 70px rgba(20,33,61,.20);border:1px solid var(--line);padding:20px;position:relative;z-index:2}
+.sheet h4{margin:0 0 4px;font-family:Georgia,serif;color:var(--navy);font-size:18px}
+.sheet .sm{font-size:12px;color:var(--muted);margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{text-align:left;background:#eef2f8;color:var(--navy);padding:8px;border-radius:0}
+td{padding:8px;border-top:1px solid #edf0f5}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.p1{background:#fdf0d5;color:#8a6a1f}.p2{background:#eef2f8;color:var(--navy)}.p3{background:#e3f3e8;color:#1f7a4a}
+.calc{position:absolute;left:-18px;bottom:-6px;z-index:3;width:250px;background:var(--navy);color:#fff;border-radius:18px;padding:18px;box-shadow:0 24px 50px rgba(20,33,61,.35)}
+.calc .k{font-size:11px;letter-spacing:.12em;color:var(--gold);font-weight:700}
+.calc .big{font-family:Georgia,serif;font-size:34px;margin:4px 0 2px}
+.calc .s{font-size:12px;color:#b9c4d8;line-height:1.5}
+.irac{position:absolute;right:-10px;top:-22px;z-index:3;width:210px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 20px 45px rgba(20,33,61,.18);font-size:12px}
+.irac b{color:var(--navy)}.irac span{color:var(--gold2);font-weight:700}
+.pricebadge{position:absolute;right:18px;bottom:-18px;z-index:4;background:var(--navy);color:#fff;border-radius:16px;padding:13px 18px;box-shadow:0 18px 40px rgba(20,33,61,.35);text-align:left}
+.pricebadge .p{font-family:Georgia,serif;font-size:24px;line-height:1}
+.pricebadge .o{font-size:10px;letter-spacing:.14em;color:var(--gold);font-weight:700}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:26px 0 8px}
+.stat{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:16px;padding:18px 10px;text-align:center}
+.stat b{font-family:Georgia,serif;font-size:24px;color:var(--navy);display:block}
+.stat span{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:600}
+/* sections */
+section{padding:56px 0 8px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--gold2);text-transform:uppercase;text-align:center}
+h2{font-family:Georgia,serif;font-size:clamp(30px,5vw,44px);text-align:center;color:var(--navy);margin:10px 0 12px;line-height:1.15}
+.lead2{text-align:center;color:var(--muted);font-size:17px;max-width:640px;margin:0 auto 30px;line-height:1.6}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 16px 40px rgba(20,33,61,.08)}
+.panel h3{margin:14px 0 6px;font-size:17px;color:var(--navy)}
+.panel p{margin:0;font-size:14px;color:var(--muted);line-height:1.65}
+.mini{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fbfcfe;font-size:12.5px;line-height:1.7}
+.mini b{color:var(--navy)}.mini .g{color:var(--gold2);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:20px;padding:26px}
+.step .n{font-family:Georgia,serif;font-size:38px;color:var(--gold)}
+.step h3{margin:8px 0;color:var(--navy)}.step p{margin:0;color:var(--muted);font-size:15px;line-height:1.65}
+.inside{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.item{display:flex;gap:12px;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:16px;padding:18px}
+.item .ic{width:36px;height:36px;flex:0 0 36px;border-radius:12px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:14px}
+.item h4{margin:2px 0 4px;font-size:15px;color:var(--navy)}.item p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.stores{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.store{border-radius:18px;padding:20px;color:#fff;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end}
+.store b{font-family:Georgia,serif;font-size:19px}.store span{font-size:13px;opacity:.85}
+.store .pr{font-weight:800;margin-top:6px;font-size:14px}
+.s1{background:linear-gradient(140deg,#14532d,#166534)}.s2{background:linear-gradient(140deg,#7c2d12,#b45309)}.s3{background:linear-gradient(140deg,#134e4a,#0f766e)}.s4{background:linear-gradient(140deg,#1e3a8a,#2563eb)}
+.faq{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:20px;padding:8px 26px}
+.faq details{padding:18px 0;border-bottom:1px solid #edf0f5}.faq details:last-child{border-bottom:0}
+.faq summary{font-weight:700;color:var(--navy);cursor:pointer;font-size:16px}
+.faq p{color:var(--muted);font-size:15px;line-height:1.65;margin:10px 0 0}
+.final{background:var(--navy);border-radius:28px;padding:56px 30px;text-align:center;color:#fff;margin:60px 0 70px;box-shadow:0 30px 70px rgba(20,33,61,.30)}
+.final h2{color:#fff}.final p{color:#b9c4d8;max-width:560px;margin:0 auto 28px;line-height:1.65}
+.final .cta{background:var(--gold);color:#141005}.final .cta .arr{color:var(--navy)}
+footer{padding:0 0 40px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
+footer a{text-decoration:underline}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.gallery,.steps,.inside{grid-template-columns:1fr}.stores{grid-template-columns:repeat(2,1fr)}.stage{min-height:460px;margin-top:10px}.calc{left:0}.irac{right:0}}
+</style>
 </head>
 <body>
-<main class="wrap">
-  <span class="badge">Built for UK LLB students</span>
-  <h1>Your law degree,<br>on one system.</h1>
-  <p class="lead">Not another generic planner. Law Student OS is built around how law students actually work: problem questions, case briefs, essays, MCQ tests and timed exams — tracked, planned and calculated in one place.</p>
-  <p><a class="cta" href="https://buy.stripe.com/eVq6oB0dIcbt6rLbgxbMQ0f">Get Law Student OS — £7.99</a><span class="price">One-time. Instant download. Sheets/Excel + printable pack.</span></p>
-  <div class="proof">
-    <div><b>6</b>law-specific tools</div>
-    <div><b>Live</b>grade calculator included</div>
-    <div><b>£7.99</b>once, yours forever</div>
+<div class="wrap">
+  <nav class="nav"><div class="navin">
+    <a class="brand" href="#top"><span class="logo">LS</span> LAW STUDENT OS</a>
+    <span class="navprice">£7.99</span>
+    <a class="navsupport" href="mailto:bossukhraj@gmail.com">Support</a>
+  </div></nav>
+
+  <header class="hero" id="top">
+    <div>
+      <span class="badge"><i></i> Built for UK LLB students</span>
+      <h1>Your law degree, on one system.</h1>
+      <p class="sub">Problem questions, case briefs, essays and exams — tracked, planned and calculated in one place. Not another generic planner.</p>
+      <div class="ctas">
+        <a class="cta" href="https://buy.stripe.com/eVq6oB0dIcbt6rLbgxbMQ0f">Get Law Student OS — £7.99 <span class="arr">→</span></a>
+        <a class="ghost" href="#inside">See what's inside</a>
+      </div>
+      <p class="fine">Digital product, supplied straight after payment. By paying you agree supply starts immediately. Faulty file? Email bossukhraj@gmail.com. Study aid only, not legal advice.</p>
+    </div>
+    <div class="stage" aria-label="Preview of the tracker, calculator and IRAC planner">
+      <div class="irac"><b>IRAC — Negligence</b><br/><span>Issue:</span> duty of care?<br/><span>Rule:</span> Caparo test<br/><span>Apply:</span> facts → rule<br/><span>Conclude:</span> likely outcome</div>
+      <div class="sheet">
+        <h4>Law Assignment Tracker</h4>
+        <div class="sm">Google Sheets / Excel — preloaded examples inside</div>
+        <table>
+          <tr><th>Module</th><th>Assignment</th><th>Due</th><th>Status</th></tr>
+          <tr><td>Contract</td><td>Offer &amp; Acceptance</td><td>14 Nov</td><td><span class="pill p1">In Progress</span></td></tr>
+          <tr><td>Tort</td><td>Negligence PQ</td><td>2 Dec</td><td><span class="pill p2">Not Started</span></td></tr>
+          <tr><td>Public</td><td>MCQ Test</td><td>20 Oct</td><td><span class="pill p3">Submitted · 68</span></td></tr>
+          <tr><td>Criminal</td><td>Theft PQ</td><td>16 Jan</td><td><span class="pill p2">Not Started</span></td></tr>
+        </table>
+      </div>
+      <div class="calc"><div class="k">WHAT MARK DO I NEED?</div><div class="big">52.0%</div><div class="s">in the remaining 20% exam to reach 60 overall. Calculated live on the pack page.</div></div>
+      <div class="pricebadge"><div class="p">£7.99</div><div class="o">ONE-OFF · INSTANT</div></div>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>6</b><span>LAW TOOLS</span></div>
+    <div class="stat"><b>1</b><span>TRACKER SHEET</span></div>
+    <div class="stat"><b>IRAC</b><span>PLANNER</span></div>
+    <div class="stat"><b>Live</b><span>CALCULATOR</span></div>
+    <div class="stat"><b>OSCOLA</b><span>CHEAT SHEET</span></div>
+    <div class="stat"><b>2 min</b><span>TO SET UP</span></div>
   </div>
-  <div class="grid">
-    <div class="card"><div class="kicker">01 / Tracker</div><h3>Law Assignment Tracker</h3><p>Preloaded with Contract, Tort, Public, Criminal, Land and Equity examples. Deadline, type, weight, status and next step for every piece.</p></div>
-    <div class="card"><div class="kicker">02 / Problem Questions</div><h3>IRAC Planner</h3><p>Issue, Rule, Application, Conclusion — broken into fill-in steps for negligence, theft, contract and more, with a worked structure you can reuse.</p></div>
-    <div class="card"><div class="kicker">03 / Cases</div><h3>Case Brief Template</h3><p>Facts, issue, ratio, obiter, and why it matters — in 10 minutes per case, so seminar prep stops eating your evenings.</p></div>
-    <div class="card"><div class="kicker">04 / Grades</div><h3>Interactive Calculator</h3><p>Type your target and remaining weight and see exactly what mark you need. Works on the pack page itself, no spreadsheet formulas to fight.</p></div>
-    <div class="card"><div class="kicker">05 / Exams</div><h3>Exam Countdown</h3><p>12-week and 4-week plans for problem-question exams, plus timed-paper and answer-planning checklists.</p></div>
-    <div class="card"><div class="kicker">Bonus / OSCOLA</div><h3>Citation Cheat Sheet</h3><p>Fast OSCOLA patterns for cases, statutes, books and articles so referencing stops costing you marks.</p></div>
+
+  <section id="inside">
+    <div class="eyebrow">Inside the pack</div>
+    <h2>See it before you buy it</h2>
+    <p class="lead2">Real previews of the tools you get. Open the tracker in Google Sheets or Excel, plan every problem question with IRAC, and brief cases in 10 minutes.</p>
+    <div class="gallery">
+      <div class="panel"><div class="mini"><b>Contract Law</b> · Essay 30%<br/>Next step: finish case research<br/><b>Tort Law</b> · Problem Q 40%<br/>Next step: plan IRAC duty of care<br/><b>Criminal Law</b> · Theft 30%<br/>Next step: AR + MR outline</div><h3>Assignment Tracker</h3><p>Every deadline, weight and next step in one sheet. Sorted by deadline every Monday — nearest due date first.</p></div>
+      <div class="panel"><div class="mini"><b>Issue 1:</b> <span class="g">duty of care?</span><br/><b>Rule:</b> Caparo three-stage test<br/><b>Application:</b> for / against on the facts<br/><b>Conclusion:</b> likely court outcome</div><h3>IRAC Planner</h3><p>Fill-in blocks per issue, plus the 7-step exam routine. Apply facts to the rule — stop just summarising cases.</p></div>
+      <div class="panel"><div class="mini"><b>Case:</b> Donoghue v Stevenson<br/><b>Facts:</b> 3 lines max<br/><b>Ratio:</b> neighbour principle<br/><b>Use it:</b> negligence duty issues</div><h3>Case Brief Template</h3><p>Facts, issue, ratio in one sentence, obiter, and why it matters. Seminar prep stops eating your evenings.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">How it works</div>
+    <h2>From panic to a plan in 5 minutes</h2>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Download</h3><p>Pay once, get instant access. Open the tracker in Google Sheets or Excel and delete the example rows.</p></div>
+      <div class="step"><div class="n">02</div><h3>Add your term</h3><p>Modules, deadlines and weights from your handbooks. Run the calculator to see the mark you actually need.</p></div>
+      <div class="step"><div class="n">03</div><h3>Work the system</h3><p>Brief cases in 10 minutes, plan problem questions with IRAC, follow the exam countdown. Review every Monday.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Everything included</div>
+    <h2>Six tools, one price</h2>
+    <div class="inside">
+      <div class="item"><div class="ic">01</div><div><h4>Law Assignment Tracker</h4><p>CSV preloaded with Contract, Tort, Public, Criminal, Land and Equity examples.</p></div></div>
+      <div class="item"><div class="ic">02</div><div><h4>IRAC Problem-Question Planner</h4><p>Fill-in Issue, Rule, Application, Conclusion blocks plus exam routine.</p></div></div>
+      <div class="item"><div class="ic">03</div><div><h4>Case Brief Template</h4><p>Facts, issue, ratio, obiter and significance — 10 minutes per case.</p></div></div>
+      <div class="item"><div class="ic">04</div><div><h4>Interactive Calculator</h4><p>“What mark do I need?” — works live on the pack page, no formulas.</p></div></div>
+      <div class="item"><div class="ic">05</div><div><h4>Exam Countdown</h4><p>12-week and 4-week plans, timed-paper and answer-planning checklists.</p></div></div>
+      <div class="item"><div class="ic">06</div><div><h4>OSCOLA Cheat Sheet</h4><p>Fast citation patterns for cases, statutes, books and articles.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">More from the same store</div>
+    <h2>Students also grab</h2>
+    <div class="stores">
+      <a class="store s1" href="https://mealmatestudent.vercel.app/"><span>Student cookbook · 76 pages</span><b>MealMate</b><span class="pr">£3.99</span></a>
+      <a class="store s2" href="https://student-job-win-pack.vercel.app/"><span>CV · cover letter · interview</span><b>Job-Win Pack</b><span class="pr">£5.00</span></a>
+      <a class="store s3" href="https://student-assignment-tracker-seven.vercel.app/"><span>Deadlines · revision · grades</span><b>Assignment Tracker</b><span class="pr">£4.99</span></a>
+      <a class="store s4" href="https://rox-wallpaper-store.vercel.app/"><span>Premium phone wallpapers</span><b>ROX</b><span class="pr">from £2.99</span></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Questions</div>
+    <h2>Quick answers</h2>
+    <div class="faq">
+      <details><summary>What format is it in?</summary><p>A tracker CSV for Google Sheets or Excel, plus planners and checklists on the pack page you can print or copy. The grade calculator runs in your browser.</p></details>
+      <details><summary>When do I get it?</summary><p>Straight after payment — the pack page opens automatically with your download. No waiting, no shipping.</p></details>
+      <details><summary>Is this legal advice?</summary><p>No. It is a study organisation aid for LLB students, not legal advice and not a substitute for your module materials.</p></details>
+      <details><summary>What if the file does not work?</summary><p>Email bossukhraj@gmail.com and it will be fixed or replaced.</p></details>
+    </div>
+  </section>
+
+  <div class="final">
+    <h2>Stop losing marks to disorganisation.</h2>
+    <p>You already do the reading. This turns reading into planned answers, submitted on time — for one £7.99 payment.</p>
+    <a class="cta" href="https://buy.stripe.com/eVq6oB0dIcbt6rLbgxbMQ0f">Get Law Student OS — £7.99 <span class="arr">→</span></a>
   </div>
-  <section class="section">
-    <h2>What you get</h2>
-    <ul>
-      <li>Law assignment tracker (CSV, preloaded examples, Google Sheets / Excel)</li>
-      <li>IRAC problem-question planner with fill-in steps</li>
-      <li>Case brief template (facts, issue, ratio, obiter, significance)</li>
-      <li>Interactive “what mark do I need?” calculator</li>
-      <li>Essay structure checklist and exam countdown plans</li>
-      <li>OSCOLA quick-reference cheat sheet</li>
-    </ul>
-    <div class="note"><strong>Made by a law student workflow, for law students.</strong> Generic planners do not know what a problem question is. This does.</div>
-  </section>
-  <section class="section">
-    <h2>Stop losing marks to disorganisation</h2>
-    <p class="lead" style="font-size:18px">You already do the reading. This is the system that turns reading into planned answers, submitted on time.</p>
-    <p><a class="cta" href="https://buy.stripe.com/eVq6oB0dIcbt6rLbgxbMQ0f">Get Law Student OS — £7.99</a></p>
-  </section>
-  <div class="footer"><p>Digital product. Instant access after payment. Study aid only, not legal advice. For personal use. Questions: bossukhraj@gmail.com</p></div>
-</main>
+</div>
+<footer>
+  Law Student OS · Digital products with instant delivery after payment · For personal use only<br/>
+  <a href="mailto:bossukhraj@gmail.com">Support: bossukhraj@gmail.com</a> · <a href="https://mealmatestudent.vercel.app/">MealMate</a> · <a href="https://rox-wallpaper-store.vercel.app/">ROX</a> · © 2026
+</footer>
 </body>
 </html>

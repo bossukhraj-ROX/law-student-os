@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Demo — record this for TikTok/Reels</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#0b0e14;color:#fff;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}
+  .phone{width:min(430px,96vw);aspect-ratio:9/16;border-radius:36px;background:linear-gradient(170deg,#f7f4ec,#e8eef7);color:#14213d;padding:34px 26px;display:flex;flex-direction:column;overflow:hidden;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .k{font-size:12px;font-weight:800;letter-spacing:.18em;color:#a9823c}
+  h1{font-family:Georgia,serif;font-size:42px;line-height:1.08;margin:12px 0 8px}
+  .scene{display:none;margin-top:16px}.scene.on{display:block}
+  .card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 16px 40px rgba(20,33,61,.15);font-size:16px;line-height:1.65}
+  .calc{background:#14213d;color:#fff}.calc .big{font-family:Georgia,serif;font-size:56px;color:#c9a45c;line-height:1}
+  .cta{margin-top:auto;background:#14213d;color:#fff;text-align:center;padding:18px;border-radius:999px;font-weight:800;font-size:18px}
+  .dots{display:flex;gap:8px;justify-content:center;margin-top:16px}.dots i{width:9px;height:9px;border-radius:50%;background:#c3ccd9;display:block}.dots i.on{background:#14213d}
+  .hint{position:fixed;left:12px;bottom:12px;color:#8b93a5;font-size:13px;max-width:320px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="k">UK LAW STUDENTS</div>
+  <h1 id="hook">What mark do you actually NEED?</h1>
+
+  <div class="scene on" id="s1"><div class="card calc"><div style="font-size:12px;letter-spacing:.14em;color:#c9a45c;font-weight:800">TARGET 60% · BANKED 49.6 · EXAM 20%</div><div class="big" id="num">0.0%</div><p style="margin:8px 0 0;color:#b9c4d8">That is the exact mark you need in the exam. No guessing.</p></div></div>
+  <div class="scene" id="s2"><div class="card"><b>IRAC in 4 lines</b><br/><b>Issue:</b> duty of care?<br/><b>Rule:</b> Caparo test<br/><b>Apply:</b> facts, for and against<br/><b>Conclude:</b> likely outcome</div></div>
+  <div class="scene" id="s3"><div class="card">📚 Case brief in 10 minutes<br/>Facts → Issue → <b>Ratio in ONE sentence</b> → Why it matters<br/><br/>📌 Every deadline in one tracker<br/>📌 OSCOLA cheat sheet included</div></div>
+
+  <div class="cta">Law Student OS — link in bio · £7.99</div>
+  <div class="dots"><i id="d1" class="on"></i><i id="d2"></i><i id="d3"></i></div>
+</div>
+<p class="hint">Screen-record this page (phone vertical or computer zoom) for a 15–20s TikTok/Reel. Scenes auto-change every 5s. Full scripts: video-outreach-pack.md</p>
+<script>
+  var scenes=['s1','s2','s3'],hooks=['What mark do you actually NEED?','Plan problem questions with IRAC','Brief cases in 10 minutes'],step=0;
+  function show(n){
+    scenes.forEach(function(id,i){document.getElementById(id).classList.toggle('on',i===n);document.getElementById('d'+(i+1)).classList.toggle('on',i===n);});
+    document.getElementById('hook').textContent=hooks[n];
+    if(n===0) count();
+  }
+  function count(){
+    var el=document.getElementById('num'),v=0;
+    var t=setInterval(function(){v+=2.6;if(v>=52){v=52;clearInterval(t);}el.textContent=v.toFixed(1)+'%';},60);
+  }
+  count();
+  setInterval(function(){step=(step+1)%3;show(step);},5000);
+</script>
+</body>
+</html>
