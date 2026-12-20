@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Law Student OS — Your Pack</title>
+  <style>
+    :root{--ink:#191d24;--muted:#5b6472;--paper:#fbfcfe;--line:#d5dce8;--navy:#16233c;--gold:#8a6a1f;--bg:#eef1f5;}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
+    .wrap{max-width:920px;margin:0 auto;padding:32px 20px 80px}
+    .top{background:var(--navy);color:#eef1f6;padding:28px;border-radius:14px;margin-bottom:24px}
+    .top h1{margin:0 0 6px;font-size:32px}.top p{margin:0;color:#b9c4d8;font-size:15px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px;margin:18px 0}
+    h2{font-size:26px;margin:0 0 8px}h3{font:700 15px system-ui,sans-serif;margin:22px 0 8px;color:var(--gold);text-transform:uppercase;letter-spacing:.06em}
+    p,li{font-size:15px;line-height:1.8;color:#262b34}.muted{color:var(--muted)}
+    table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0}th,td{border:1px solid var(--line);padding:10px;text-align:left}th{background:#eef2f8}
+    .template{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin:14px 0}
+    pre{white-space:pre-wrap;font:15px/1.8 system-ui,sans-serif;margin:0}.fill{color:#8a6a1f;font-weight:600}
+    .btn{display:inline-block;background:var(--navy);color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;margin:6px 8px 6px 0}
+    .tip{background:#f7f2e4;border-left:4px solid #c9a45c;padding:14px 16px;margin:14px 0;font-size:14px;line-height:1.7;color:#4a3f22}
+    input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:16px;margin:6px 0 12px}
+    .result{background:#eef2f8;border-radius:10px;padding:16px;font-size:17px;margin-top:8px}
+    @media print{body{background:#fff}.card{break-inside:avoid}.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Law Student OS</h1>
+    <p>Thank you for your purchase. Download the tracker below, then use the planners and calculator on this page.</p>
+    <p style="margin-top:14px"><a class="btn" href="law-assignments.csv" download>Download Law Assignment Tracker (.csv)</a></p>
+  </div>
+
+  <div class="card">
+    <h2>Interactive: What mark do I need?</h2>
+    <p class="muted">Type your numbers. This calculator runs on this page — no formulas to enter.</p>
+    <label>Target overall module mark (%)</label>
+    <input id="target" type="number" value="60" min="0" max="100">
+    <label>Points already banked (sum of mark × weight ÷ 100 for finished pieces)</label>
+    <input id="banked" type="number" value="49.6" min="0" max="100" step="0.1">
+    <label>Remaining weight (%) — e.g. exam is worth 20</label>
+    <input id="remaining" type="number" value="20" min="1" max="100">
+    <div class="result" id="calcOut">Result will appear here.</div>
+    <script>
+      function calc(){
+        var t=parseFloat(document.getElementById('target').value||0);
+        var b=parseFloat(document.getElementById('banked').value||0);
+        var r=parseFloat(document.getElementById('remaining').value||1);
+        var need=(t-b)/r*100;
+        var el=document.getElementById('calcOut');
+        if(need<=0){el.innerHTML='<strong>Already there.</strong> You have banked enough points for '+t+'% even with 0 in the rest. Now protect it and push higher.';}
+        else if(need>=100){el.innerHTML='<strong>Not reachable:</strong> you would need '+need.toFixed(1)+'% in the remaining '+r+'%. Lower the target or bank more in other pieces — check the weighting on your handbook first.';}
+        else{el.innerHTML='<strong>You need '+need.toFixed(1)+'%</strong> in the remaining '+r+'% to reach '+t+'%. That is your planning number — reverse-plan revision from it.';}
+      }
+      ['target','banked','remaining'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+      calc();
+    </script>
+    <div class="tip"><strong>How to get “points banked”:</strong> for each finished piece do mark × weight ÷ 100 and add them. Example: 68% × 30 = 20.4 points.</div>
+  </div>
+
+  <div class="card">
+    <h2>1. Law Assignment Tracker</h2>
+    <p class="muted">Preloaded with typical LLB modules. Delete the examples, add yours. Sort by deadline every Monday.</p>
+    <table>
+      <tr><th>Module</th><th>Assignment</th><th>Type</th><th>Weight</th><th>Status</th><th>Next Step</th></tr>
+      <tr><td>Contract Law</td><td>Offer and Acceptance</td><td>Essay</td><td>30%</td><td>In Progress</td><td>Finish case research</td></tr>
+      <tr><td>Tort Law</td><td>Negligence</td><td>Problem Q</td><td>40%</td><td>Not Started</td><td>Plan IRAC: duty of care</td></tr>
+      <tr><td>Public Law</td><td>MCQ Test</td><td>MCQ</td><td>10%</td><td>Submitted</td><td>Await result (68%)</td></tr>
+      <tr><td>Criminal Law</td><td>Theft</td><td>Problem Q</td><td>30%</td><td>Not Started</td><td>Outline: actus reus + mens rea</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>2. IRAC Problem-Question Planner</h2>
+    <p class="muted">Fill one block per issue. Most problem questions have 2–4 issues. Underline the facts in the question that trigger each issue.</p>
+    <div class="template"><pre><strong>ISSUE 1:</strong> <span class="fill">[e.g. Did D owe C a duty of care in negligence?]</span>
+<strong>Rule:</strong> <span class="fill">[test + cases: Caparo three-stage test; Donoghue v Stevenson]</span>
+<strong>Application:</strong>
+  - For: <span class="fill">[facts pointing to duty/breach/causation]</span>
+  - Against: <span class="fill">[counter-facts, remoteness, policy]</span>
+  - <span class="fill">[Apply each fact to the rule, do not just summarise the case]</span>
+<strong>Conclusion:</strong> <span class="fill">[short judgment + what a court would likely decide, and why]</span>
+
+<strong>ISSUE 2:</strong> <span class="fill">[repeat]</span>
+<strong>ISSUE 3:</strong> <span class="fill">[repeat — check defences last: consent, illegality, limitation]</span></pre></div>
+    <h3>7-step exam routine (per question)</h3>
+    <ol style="font-size:15px;line-height:1.8;color:#262b34;padding-left:20px">
+      <li>Read question twice. Underline names, dates and trigger facts.</li>
+      <li>List every issue in the margin before writing anything.</li>
+      <li>Order issues logically (liability before defences/remedies).</li>
+      <li>Minute-plan: 3–4 minutes per issue, note cases to cite.</li>
+      <li>Write IRAC per issue. Apply facts, do not dump case summaries.</li>
+      <li>Conclude each issue in 1–2 lines.</li>
+      <li>Last 10 minutes: re-read, add missing authority, check names/dates.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>3. Case Brief Template (10 minutes)</h2>
+    <div class="template"><pre><strong>Case:</strong> <span class="fill">[Name v Name [Year] Court Citation]</span>
+<strong>Facts (3 lines max):</strong> <span class="fill">[who, what happened, what went wrong]</span>
+<strong>Issue:</strong> <span class="fill">[question the court had to answer]</span>
+<strong>Held / Ratio:</strong> <span class="fill">[binding legal principle — the sentence you will reuse in essays]</span>
+<strong>Obiter (if any):</strong> <span class="fill">[persuasive comments, not binding]</span>
+<strong>Why it matters:</strong> <span class="fill">[how this changes the law / connects to other cases]</span>
+<strong>Use in answer:</strong> <span class="fill">[which issue/topic this supports]</span></pre></div>
+    <div class="tip">If you cannot write the ratio in one sentence, you have not briefed it yet. Re-read the headnote judgment summary once.</div>
+  </div>
+
+  <div class="card">
+    <h2>4. Essay Structure Checklist</h2>
+    <ul>
+      <li>Introduction: state the question, your thesis, and a 3-part roadmap.</li>
+      <li>Each paragraph: point → law/cases → application → mini-conclusion.</li>
+      <li>Critical point: at least one paragraph testing the law (reform, problems, limits).</li>
+      <li>Conclusion: answer the exact question asked, no new points.</li>
+      <li>Before submitting: OSCOLA check, word count, structure headings.</li>
+    </ul>
+    <h3>Exam countdown</h3>
+    <ul>
+      <li><strong>12–9 weeks out:</strong> learn content properly, brief cases as you go.</li>
+      <li><strong>8–5 weeks:</strong> timed problem questions, mixed topics.</li>
+      <li><strong>4–2 weeks:</strong> full past papers under time. Review every IRAC conclusion.</li>
+      <li><strong>Final week:</strong> case-list revision, answer plans only, sleep.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>5. OSCOLA Quick Reference</h2>
+    <div class="template"><pre>Case (UKSC):  <span class="fill">[Name] [Year] UKSC [No]</span>   e.g. Manchester Building Society v Bailey [2022] UKSC 3 — use the citation your library guide prefers for the court.
+Case (older): Donoghue v Stevenson [1932] AC 562
+Statute:      Theft Act 1968, s 1
+Book:         Surname Initial, Title (Publisher Year) page
+Article:      Surname Initial, 'Title' (Year) Journal Volume page
+First mention = full citation. Later = short form (Donoghue; Theft Act 1968, s 1(1)).</pre></div>
+    <p class="muted">Always match your university library OSCOLA guide if it differs — markers reward consistency.</p>
+  </div>
+
+  <div class="card">
+    <h2>Setup in 5 minutes</h2>
+    <ol style="font-size:15px;line-height:1.8;color:#262b34;padding-left:20px">
+      <li>Download the tracker CSV. Open in Google Sheets/Excel, delete examples, add your modules from handbooks.</li>
+      <li>Run the calculator for each module once you have a target.</li>
+      <li>Brief every new case with the 10-minute template.</li>
+      <li>Plan every problem question with IRAC before writing.</li>
+      <li>Review the tracker every Monday. Nearest deadline first.</li>
+    </ol>
+    <p class="muted" style="margin-top:16px">Study aid only, not legal advice. For personal use. Questions: bossukhraj@gmail.com</p>
+  </div>
+</div>
+</body>
+</html>
